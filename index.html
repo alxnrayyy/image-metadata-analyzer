@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализатор метаданных изображений</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Анализатор метаданных изображений</h1>
+            <p>Анализ информации о графических файлах: JPG, GIF, TIFF, BMP, PNG, PCX</p>
+        </header>
+        
+        <div class="upload-section">
+            <h2>Загрузите изображения для анализа</h2>
+            <div class="drop-area" id="dropArea">
+                <p>Перетащите файлы или папку сюда</p>
+                <p>или</p>
+                <button class="btn" id="selectFiles">Выбрать файлы</button>
+                <button class="btn" id="selectFolder">Выбрать папку</button>
+                <input type="file" id="fileInput" class="file-input" multiple accept=".jpg,.jpeg,.gif,.tif,.tiff,.bmp,.png,.pcx">
+                <input type="file" id="folderInput" class="file-input" webkitdirectory multiple accept=".jpg,.jpeg,.gif,.tif,.tiff,.bmp,.png,.pcx">
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+                <p id="progressText">Обработано: 0 файлов</p>
+            </div>
+        </div>
+        
+        <div class="results-section">
+            <h2>Результаты анализа</h2>
+            <div class="table-container">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Имя файла</th>
+                            <th>Размер (пиксели)</th>
+                            <th>Разрешение (DPI)</th>
+                            <th>Глубина цвета</th>
+                            <th>Сжатие</th>
+                            <th>Размер файла</th>
+                            <th>Формат</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                        <!-- Результаты будут здесь -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="stats" id="stats">
+                Всего обработано: 0 файлов
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
